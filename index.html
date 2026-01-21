@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 40: Prática Intensiva de Tempos Passados (Nível Intermediário)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .module-welcome {
+            background-color: #e74c3c;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .module-welcome h2 {
+            color: white;
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1.3rem;
+        }
+
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%; 
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- BOTÃO DE ÁUDIO GERAL --- */
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- LISTAS E EXERCÍCIOS --- */
+        .exercise-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .exercise-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* --- GABARITO (DETAILS/SUMMARY) --- */
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <div class="module-welcome">
+            <h2>Boas-vindas ao Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
+            <p>Neste módulo final, nosso foco será consolidar tudo o que você aprendeu, com muita prática integrada dos tempos verbais e estruturas mais complexas. Vamos enfrentar desafios que simulam situações reais de comunicação, preparando você para usar o inglês com mais confiança e naturalidade.</p>
+        </div>
+
+        <h1>Aula 40: Prática Intensiva de Tempos Passados (Nível Intermediário) <span class="emoji-large">📜🕰️</span><br><span style="font-size: 0.8em; font-weight: normal;">(Intensive Practice of Past Tenses (Intermediate Level))</span></h1>
+
+        <div class="theme-intro">
+            <p>Olá! Bem-vindo(a) à Aula 40! <span class="emoji-small">💪</span></p>
+            <p>Nesta aula, vamos focar em consolidar seu conhecimento sobre os tempos passados. Faremos uma revisão intensiva do <strong>Past Simple, Past Continuous, Past Perfect Simple e Past Perfect Continuous</strong>. O objetivo é que você se sinta confiante para descrever ações passadas simples, simultâneas, anteriores a outras e situações prolongadas no passado, misturando os tempos de forma correta. Prepare-se para muitos exercícios! <span class="emoji-small">✍️🔄🎬</span></p>
+        </div>
+
+        <h2>Esquema de Recapitulação dos Tempos Passados</h2>
+
+        <section id="recap-table">
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tempo Verbal</th>
+                            <th>Uso Principal</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo Chave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Past Simple</strong></td>
+                            <td>Ações concluídas em um tempo específico no passado.</td>
+                            <td>Sujeito + verbo no passado (-ed ou irregular)</td>
+                            <td>I <span class="example-word">visited</span> my grandparents last weekend. <button class="audio-btn-inline" onclick="playAudio('I visited my grandparents last weekend.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Continuous</strong></td>
+                            <td>Ações em progresso em um momento específico no passado; ação interrompida.</td>
+                            <td>Sujeito + was/were + verbo-ing</td>
+                            <td>I <span class="example-word">was watching</span> TV when the phone rang. <button class="audio-btn-inline" onclick="playAudio('I was watching TV when the phone rang.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Perfect Simple</strong></td>
+                            <td>Ação concluída ANTES de outra ação ou momento no passado.</td>
+                            <td>Sujeito + had + Particípio Passado</td>
+                            <td>The movie <span class="example-word">had already started</span> when I arrived. <button class="audio-btn-inline" onclick="playAudio('The movie had already started when I arrived.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Past Perfect Continuous</strong></td>
+                            <td>Enfatizar a DURAÇÃO de uma ação que estava em progresso antes de outra no passado.</td>
+                            <td>Sujeito + had + been + verbo-ing</td>
+                            <td>They <span class="example-word">had been waiting</span> for an hour when the bus arrived. <button class="audio-btn-inline" onclick="playAudio('They had been waiting for an hour when the bus arrived.')">🔊</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="intensive-practice-past">
+            <h2>40.1 Prática Intensiva: 100 Frases para Dominar o Passado</h2>
+            <p>Agora, vamos praticar com exercícios que misturam esses quatro tempos verbais passados. Preste atenção ao contexto para escolher o tempo verbal correto.</p>
+            <div class="secao-exercicios">
+                <h4>Exercício: Complete as Lacunas</h4>
+                <p>Instruções: Complete as 100 frases abaixo com a forma correta do verbo entre parênteses, usando o tempo verbal apropriado.</p>
+                <ol class="exercise-list">
+                    <li>When I ____________ (arrive) home, my family ____________ (already / eat) dinner.</li>
+                    <li>She ____________ (study) for three hours when her friend ____________ (call).</li>
+                    <li>While they ____________ (watch) TV, the power suddenly ____________ (go out).</li>
+                    <li>He ____________ (not / see) that movie before, so he ____________ (decide) to rent it.</li>
+                    <li>By the time the police ____________ (get) there, the thieves ____________ (escape).</li>
+                    <li>I ____________ (read) a book while my brother ____________ (listen) to music.</li>
+                    <li>She ____________ (live) in Paris for five years before she ____________ (move) to London.</li>
+                    <li>They ____________ (play) soccer in the park when it ____________ (start) to rain heavily.</li>
+                    <li>He was exhausted because he ____________ (run) a marathon the day before.</li>
+                    <li>When she ____________ (open) the present, she realized she ____________ (receive) exactly what she wanted.</li>
+                    <li>I ____________ (not / realize) that I ____________ (leave) my wallet at home until I tried to pay.</li>
+                    <li>The children ____________ (build) a sandcastle for hours before the tide ____________ (come) in.</li>
+                    <li>He ____________ (talk) on the phone when I ____________ (enter) the room.</li>
+                    <li>By 2010, she ____________ (already / visit) ten different countries.</li>
+                    <li>While I ____________ (drive) to work, I ____________ (see) an accident.</li>
+                    <li>They ____________ (not / finish) painting the house when their relatives ____________ (arrive).</li>
+                    <li>She ____________ (wait) for the bus for a long time before it finally ____________ (show up).</li>
+                    <li>He ____________ (know) her for many years before they ____________ (start) dating.</li>
+                    <li>When the alarm ____________ (ring), I ____________ (dream) about a wonderful vacation.</li>
+                    <li>The company ____________ (already / develop) the new software when the competitor ____________ (launch) a similar product.</li>
+                    <li>I ____________ (not / eat) anything all day, so I was very hungry when dinner was ready.</li>
+                    <li>She ____________ (clean) the house all morning before her guests ____________ (come).</li>
+                    <li>While the chef ____________ (prepare) the main course, the assistants ____________ (chop) vegetables.</li>
+                    <li>He ____________ (not / understand) the instructions because he ____________ (not / pay) attention.</li>
+                    <li>By the time the concert ____________ (end), it ____________ (already / get) very late.</li>
+                    <li>They ____________ (plan) their trip for months before they finally ____________ (book) the tickets.</li>
+                    <li>She ____________ (feel) much better after she ____________ (take) the medicine.</li>
+                    <li>I ____________ (try) to call you several times yesterday, but your phone ____________ (be) off.</li>
+                    <li>He ____________ (write) his novel for two years before he ____________ (find) a publisher.</li>
+                    <li>When we ____________ (get) to the party, most people ____________ (already / leave).</li>
+                    <li>The sun ____________ (shine) brightly when we left the house.</li>
+                    <li>I ____________ (never / visit) that city before last summer's trip.</li>
+                    <li>What _______ you _______ (do) at 10 PM last night?</li>
+                    <li>She _______ (work) as a journalist for a decade before she _______ (become) a novelist.</li>
+                    <li>He _______ (look) for his keys for an hour when he finally _______ (find) them.</li>
+                    <li>While she _______ (give) her presentation, her microphone _______ (stop) working.</li>
+                    <li>They _______ (not / eat) sushi before they _______ (go) to Japan.</li>
+                    <li>It _______ (rain) all day, so the streets were very wet.</li>
+                    <li>By the time he was 30, he _______ (already / start) two successful companies.</li>
+                    <li>I _______ (cook) dinner when I suddenly _______ (remember) I had a meeting.</li>
+                    <li>She was out of breath because she _______ (run) to catch the bus.</li>
+                    <li>He _______ (not / realize) he _______ (make) a mistake until it was too late.</li>
+                    <li>We _______ (watch) the sunset when a dolphin _______ (jump) out of the water.</li>
+                    <li>The team _______ (practice) for months before they _______ (win) the championship.</li>
+                    <li>I _______ (think) about you when you suddenly _______ (call) me.</li>
+                    <li>By the time the help _______ (arrive), they _______ (already / solve) the problem themselves.</li>
+                    <li>He _______ (drive) for hours and _______ (get) tired.</li>
+                    <li>She _______ (not / hear) the news until her friend _______ (tell) her.</li>
+                    <li>The band _______ (play) for an hour when the main singer _______ (lose) his voice.</li>
+                    <li>I _______ (not know) what to do because I _______ (never / be) in such a situation before.</li>
+                    <li>While the movie _______ (play), I _______ (fall) asleep.</li>
+                    <li>He _______ (finally / finish) the book that he _______ (read) for weeks.</li>
+                    <li>The city _______ (change) a lot since I last _______ (visit) it.</li>
+                    <li>They _______ (already / start) the movie when we _______ (arrive).</li>
+                    <li>She _______ (not / listen) while the teacher _______ (explain) the rules.</li>
+                    <li>I _______ (work) on my computer, and my brother _______ (play) video games.</li>
+                    <li>By the time she graduated, she _______ (already / receive) several job offers.</li>
+                    <li>He _______ (wait) for his flight when he _______ (see) an old friend.</li>
+                    <li>The garden was beautiful because my grandmother _______ (take) care of it for years.</li>
+                    <li>I _______ (not / expect) to see him; I thought he _______ (move) to another country.</li>
+                    <li>While they _______ (hike), they _______ (discover) a hidden waterfall.</li>
+                    <li>He _______ (be) a writer for twenty years before he finally _______ (publish) his first novel.</li>
+                    <li>The baby _______ (sleep) peacefully when the loud noise _______ (wake) him up.</li>
+                    <li>By the age of 25, she _______ (already / travel) to more than 30 countries.</li>
+                    <li>I _______ (not / go) to the party because I _______ (not / feel) well.</li>
+                    <li>While she _______ (wait) for the train, she _______ (read) a fascinating article.</li>
+                    <li>He _______ (not / know) what had happened because he _______ (not / be) there.</li>
+                    <li>The team felt confident because they _______ (prepare) for the match for months.</li>
+                    <li>I _______ (live) in that house for five years before I _______ (decide) to sell it.</li>
+                    <li>She _______ (lose) the keys that her mother _______ (give) her.</li>
+                    <li>While the guests _______ (arrive), the host _______ (make) the final preparations.</li>
+                    <li>He _______ (be) exhausted as he _______ (work) non-stop all week.</li>
+                    <li>By the time the rescue team _______ (find) them, they _______ (survive) in the forest for three days.</li>
+                    <li>I couldn't answer the phone because I _______ (take) a shower.</li>
+                    <li>She _______ (already / finish) her studies when she _______ (get) the job offer.</li>
+                    <li>While he _______ (give) his speech, he suddenly _______ (forget) his lines.</li>
+                    <li>They _______ (not / see) each other since they _______ (graduate) from college.</li>
+                    <li>The children _______ (play) outside when their mother _______ (call) them for dinner.</li>
+                    <li>I _______ (not / eat) all day, so I was starving by the evening.</li>
+                    <li>She _______ (drive) for only ten minutes when her car _______ (break down).</li>
+                    <li>By the time he retired, he _______ (work) for the same company his entire life.</li>
+                    <li>We _______ (discuss) the problem when he _______ (come up with) a brilliant solution.</li>
+                    <li>The streets were deserted because everyone _______ (go) home.</li>
+                    <li>He _______ (paint) the room for hours and his clothes _______ (be) covered in paint.</li>
+                    <li>I _______ (just / finish) my dinner when she _______ (arrive).</li>
+                    <li>She _______ (not / be) to a concert before, so she was very excited.</li>
+                    <li>While they _______ (wait) in line, they _______ (start) a conversation with the people next to them.</li>
+                    <li>The author _______ (write) the final chapter when his computer _______ (crash).</li>
+                    <li>By the time the guests arrived, she _______ (already / decorate) the entire house.</li>
+                    <li>He _______ (not / sleep) well for days, so he _______ (look) tired.</li>
+                    <li>The cat _______ (chase) the mouse when it _______ (disappear) into a hole.</li>
+                    <li>I _______ (already / see) that film, so I _______ (decide) to read a book instead.</li>
+                    <li>She _______ (walk) her dog when she _______ (meet) an old friend from school.</li>
+                    <li>The team _______ (not / win) a single game until they _______ (change) their coach.</li>
+                    <li>He _______ (feel) nervous because he _______ (never / fly) before.</li>
+                    <li>While we _______ (have) a picnic, a swarm of bees _______ (appear).</li>
+                    <li>By the end of the day, they _______ (walk) for more than 20 kilometers.</li>
+                    <li>I couldn't buy the tickets because I _______ (forget) my wallet.</li>
+                </ol>
+                <details class="gabarito">
+                    <summary>Ver Respostas do Exercício</summary>
+                    <div class="gabarito-content">
+                        <p><strong>Respostas:</strong></p>
+                        <p>1. arrived, had already eaten; 2. had been studying, called; 3. were watching, went out; 4. hadn't seen, decided; 5. got, had escaped; 6. was reading, was listening; 7. had lived/had been living, moved; 8. were playing, started; 9. had run; 10. opened, had received; 11. didn't realize, had left; 12. had been building, came; 13. was talking, entered; 14. had already visited; 15. was driving, saw; 16. hadn't finished, arrived; 17. had been waiting, showed up; 18. had known, started; 19. rang, was dreaming; 20. had already developed, launched; 21. hadn't eaten, was; 22. had been cleaning, came; 23. was preparing, were chopping; 24. didn't understand, hadn't been paying/hadn't paid; 25. ended, had already gotten; 26. had been planning, booked; 27. felt, had taken; 28. tried, was; 29. had been writing, found; 30. got, had already left; 31. was shining; 32. had never visited; 33. were you doing; 34. had worked, became; 35. had been looking, found; 36. was giving, stopped; 37. hadn't eaten, went; 38. had been raining; 39. had already started; 40. was cooking, remembered; 41. had been running; 42. didn't realize, had made; 43. were watching, jumped; 44. had been practicing/had practiced, won; 45. was thinking, called; 46. arrived, had already solved; 47. had been driving, was getting; 48. hadn't heard, told; 49. had been playing, lost; 50. didn't know, had never been; 51. was playing, fell; 52. had finally finished, had been reading; 53. had changed, visited; 54. had already started, arrived; 55. wasn't listening, was explaining; 56. was working, was playing; 57. had already received; 58. was waiting, saw; 59. had been taking; 60. didn't expect, had moved; 61. were hiking, discovered; 62. had been, published; 63. was sleeping, woke; 64. had already traveled; 65. didn't go, wasn't feeling; 66. was waiting, read; 67. didn't know, hadn't been; 68. had been preparing; 69. had lived, decided; 70. had lost, had given; 71. were arriving, was making; 72. was, had been working; 73. found, had been surviving; 74. was taking; 75. had already finished, got; 76. was giving, forgot; 77. hadn't seen, graduated; 78. were playing, called; 79. hadn't eaten; 80. had been driving, broke down; 81. had worked / had been working; 82. were discussing, came up with; 83. had gone; 84. had been painting, were; 85. had just finished, arrived; 86. hadn't been; 87. were waiting, started; 88. was writing, crashed; 89. had already decorated; 90. hadn't slept, looked; 91. was chasing, disappeared; 92. had already seen, decided; 93. was walking, met; 94. hadn't won, changed; 95. felt, had never flown; 96. were having, appeared; 97. had walked; 98. had forgotten.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the story below about a detective's investigation. Pay close attention to how the different past tenses are used to build the narrative. Then, try to translate it into Portuguese.</p>
+            <p>
+                Detective Miller <span class="example-word">arrived</span> at the old mansion at precisely 10 PM. It <span class="example-word">was raining</span> heavily, and the wind <span class="example-word">was howling</span> through the trees. He <span class="example-word">had received</span> a call just an hour before about a stolen painting. By the time he <span class="example-word">got</span> there, the local police <span class="example-word">had already secured</span> the crime scene.
+                <br><br>
+                He entered the grand library. The owner of the mansion, Mr. Blackwood, <span class="example-word">was pacing</span> nervously back and forth. Miller noticed an empty space on the wall where a large painting clearly <span class="example-word">used to hang</span>. Blackwood explained what <span class="example-word">had happened</span>. He said that he <span class="example-word">had been reading</span> in his study when he <span class="example-word">heard</span> a loud crash from the library.
+                <br><br>
+                When he <span class="example-word">ran</span> into the room, the window was broken and the painting was gone. He <span class="example-word">didn't see</span> anyone. Miller asked if anyone else was in the house. Blackwood confirmed that his butler, Jeeves, <span class="example-word">was preparing</span> tea in the kitchen at that moment.
+                <br><br>
+                Miller went to the kitchen. Jeeves looked calm. He said, "I <span class="example-word">was working</span> here all evening." Miller noticed a small scratch on the butler's hand. When asked about it, Jeeves explained that he <span class="example-word">had cut</span> himself while chopping vegetables earlier.
+                <br><br>
+                Something felt wrong. Miller remembered a detail from the initial report. The report mentioned that a security guard <span class="example-word">had seen</span> a small boat leaving the nearby dock around 9:30 PM. Before that, the guard <span class="example-word">had been watching</span> the main gate and <span class="example-word">hadn't noticed</span> anything unusual. The timeline was tight. The thief <span class="example-word">had entered</span> the house, stolen the painting, and escaped in a very short period. Miller realized he needed to find out who <span class="example-word">had had</span> access to the library before the theft occurred.
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What was Mr. Blackwood doing when he heard the crash?</p>
+            <ol class="quiz-options">
+                <li>He was talking to the police.</li>
+                <li>He was sleeping in his bedroom.</li>
+                <li>He was preparing tea in the kitchen.</li>
+                <li>He was reading in his study.</li>
+                <li>He was watching the security cameras.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>d) He was reading in his study.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por completar esta aula intensiva de prática dos tempos passados! Dominar o Past Simple, Past Continuous, Past Perfect Simple e Past Perfect Continuous é essencial para narrar eventos, contar histórias e descrever situações passadas com clareza e precisão.</p>
+            <p>Lembre-se que a chave é entender o contexto e a relação entre as ações no tempo. Continue praticando e você se tornará cada vez mais confiante!</p>
+            <p>Na Aula 41: "Prática Intensiva de Tempos Futuros (Nível Intermediário)", faremos uma revisão e prática similar, mas focando nos tempos futuros. Até lá!</p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
